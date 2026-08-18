@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Interview History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fb;
+padding-top:90px;
+color:#333;
+}
+
+.navbar{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+
+background:white;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 40px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+z-index:999;
+
+}
+
+.logo{
+
+font-size:28px;
+font-weight:700;
+color:#4f46e5;
+
+}
+
+.nav-links{
+
+display:flex;
+gap:25px;
+
+}
+
+.nav-links a{
+
+text-decoration:none;
+font-weight:600;
+color:#444;
+transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+color:#4f46e5;
+
+}
+
+.container{
+
+width:92%;
+max-width:1300px;
+margin:auto;
+
+}
+
+.header{
+
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+
+padding:40px;
+
+border-radius:20px;
+
+color:white;
+
+margin-bottom:30px;
+
+box-shadow:0 12px 30px rgba(79,70,229,.25);
+
+}
+
+.header h1{
+
+font-size:40px;
+margin-bottom:10px;
+
+}
+
+.header p{
+
+font-size:18px;
+
+}
+
+.card{
+
+background:white;
+
+padding:25px;
+
+margin-bottom:25px;
+
+border-radius:18px;
+
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+}
+
+.question{
+
+font-size:22px;
+
+font-weight:600;
+
+color:#4f46e5;
+
+margin-bottom:15px;
+
+}
+
+.info{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-bottom:20px;
+
+font-weight:600;
+
+}
+
+.score{
+
+background:#4f46e5;
+
+color:white;
+
+padding:8px 18px;
+
+border-radius:30px;
+
+}
+
+.date{
+
+color:#666;
+
+}
+
+.feedback{
+
+background:#eef2ff;
+
+padding:20px;
+
+border-radius:12px;
+
+line-height:1.8;
+
+}
+
+.empty{
+
+background:white;
+
+padding:50px;
+
+text-align:center;
+
+border-radius:20px;
+
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+font-size:22px;
+
+}
+
+.buttons{
+
+margin-top:40px;
+
+text-align:center;
+
+}
+
+.btn{
+
+display:inline-block;
+
+padding:14px 28px;
+
+border-radius:10px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+margin:10px;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.mock{
+
+background:#10b981;
+
+}
+
+.home{
+
+background:#3b82f6;
+
+}
+
+.btn:hover{
+
+transform:translateY(-3px);
+
+}
+
+footer{
+
+margin:50px 0;
+
+text-align:center;
+
+color:#888;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+
+🤖 AI Career Assistant
+
+</div>
+
+<div class="nav-links">
+
+<a href="/">🏠 Home</a>
+
+<a href="/resume">📄 Resume</a>
+
+<a href="/mock_interview">🎤 Mock Interview</a>
+
+<a href="/history">📜 History</a>
+
+<a href="/download_pdf">📥 PDF</a>
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<div class="header">
+
+<h1>📜 Interview History</h1>
+
+<p>
+
+Welcome {{ username }} 👋
+
+<br><br>
+
+View all your previous interview evaluations.
+
+</p>
+
+</div>
+
+{% if interviews %}
+
+{% for interview in interviews %}
+
+<div class="card">
+
+<div class="question">
+
+{{ interview.question }}
+
+</div>
+
+<div class="info">
+
+<div class="date">
+
+📅 {{ interview.interview_date }}
+
+</div>
+
+<div class="score">
+
+{{ interview.score }}/100
+
+</div>
+
+</div>
+
+<div class="feedback">
+
+{{ interview.feedback|safe }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+<h2>
+
+No Interview History Yet
+
+</h2>
+
+<br>
+
+<p>
+
+Complete a Mock Interview to see your results here.
+
+</p>
+
+</div>
+
+{% endif %}
+
+<div class="buttons">
+
+<a href="/mock_interview" class="btn mock">
+
+🎤 Take Mock Interview
+
+</a>
+
+<a href="/" class="btn home">
+
+🏠 Back Home
+
+</a>
+
+</div>
+
+<footer>
+
+<hr style="margin-bottom:20px;border:none;height:1px;background:#ddd;">
+
+<h3 style="color:#4f46e5;">
+
+🤖 AI Career Assistant
+
+</h3>
+
+<p style="margin-top:10px;">
+
+Powered by Flask • MySQL • Google Gemini AI
+
+</p>
+
+<p style="margin-top:8px;">
+
+Developed by <b>Bhumika L</b>
+
+</p>
+
+<p style="margin-top:8px;color:#999;">
+
+© 2026 All Rights Reserved
+
+</p>
+
+</footer>
+
+</div>
+
+</body>
+
+</html>

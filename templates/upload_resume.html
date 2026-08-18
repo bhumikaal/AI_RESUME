@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Resume</title>
+
+    <style>
+        body{
+    padding-top:90px;
+}
+        .navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+
+    background:white;
+    padding:15px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#4f46e5;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    margin-left:20px;
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    color:#4f46e5;
+}
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:#f4f7fc;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+        }
+
+        .container{
+            background:white;
+            width:800px;
+            max-width:100%;
+            padding:50px;
+            border-radius:25px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            color:#1e293b;
+            font-size:48px;
+            margin-bottom:15px;
+        }
+
+        p{
+            color:#64748b;
+            font-size:18px;
+            margin-bottom:35px;
+        }
+
+        .upload-box{
+            border:3px dashed #8b5cf6;
+            border-radius:20px;
+            padding:50px;
+            background:#faf7ff;
+            margin-bottom:30px;
+        }
+
+        .upload-box h2{
+            color:#7c3aed;
+            margin-bottom:15px;
+        }
+
+        .upload-box p{
+            margin-bottom:20px;
+            color:#666;
+        }
+
+        input[type=file]{
+            padding:12px;
+            border:1px solid #ddd;
+            border-radius:10px;
+            width:100%;
+            background:white;
+        }
+
+        .btn{
+            margin-top:25px;
+            border:none;
+            padding:15px 30px;
+            font-size:18px;
+            color:white;
+            background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+            border-radius:12px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            transform:translateY(-3px);
+        }
+
+        .features{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-top:40px;
+        }
+
+        .feature{
+            background:#eef2ff;
+            padding:20px;
+            border-radius:15px;
+            width:180px;
+        }
+
+        .feature h3{
+            color:#4338ca;
+            margin-bottom:10px;
+        }
+
+        .feature p{
+            font-size:14px;
+            margin-bottom:0;
+        }
+        /* ---------------- LOADER ---------------- */
+
+#loader{
+
+display:none;
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(255,255,255,.95);
+
+z-index:99999;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.loader-box{
+
+text-align:center;
+
+}
+
+.spinner{
+
+width:70px;
+
+height:70px;
+
+border:8px solid #ddd;
+
+border-top:8px solid #6C4DF6;
+
+border-radius:50%;
+
+animation:spin 1s linear infinite;
+
+margin:auto;
+
+margin-bottom:25px;
+
+}
+
+@keyframes spin{
+
+0%{
+
+transform:rotate(0deg);
+
+}
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+.loader-box h2{
+
+color:#4f46e5;
+
+margin-bottom:15px;
+
+}
+
+.loader-box p{
+
+color:#666;
+
+font-size:18px;
+
+}
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="logo">🤖 AI Interview Assistant</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/resume">Upload Resume</a>
+        <a href="/mock_interview">Mock Interview</a>
+        <a href="/download_pdf">Download Report</a>
+    </div>
+</nav>
+<div class="container">
+
+    <h1>📄 Upload Resume</h1>
+
+    <p>
+        Upload your resume and get AI-powered interview preparation instantly.
+    </p>
+
+    <form action="/upload_resume"
+    method="POST"
+    enctype="multipart/form-data"
+    onsubmit="showLoader()">
+
+        <div class="upload-box">
+
+            <h2>⬆ Upload Your Resume</h2>
+
+            <p>Supported Format: PDF</p>
+
+            <input
+                type="file"
+                name="resume"
+                accept=".pdf"
+                required
+            >
+
+        </div>
+
+        <button type="submit" class="btn">
+            🚀 Analyze Resume
+        </button>
+
+    </form>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>📊 Score</h3>
+            <p>Get Resume Score</p>
+        </div>
+
+        <div class="feature">
+            <h3>🎯 Readiness</h3>
+            <p>Placement Readiness</p>
+        </div>
+
+        <div class="feature">
+            <h3>💬 Questions</h3>
+            <p>Interview Questions</p>
+        </div>
+
+        <div class="feature">
+            <h3>📥 Report</h3>
+            <p>Download PDF Report</p>
+        </div>
+
+    </div>
+
+</div>
+<!-- Loading Screen -->
+
+<div id="loader">
+
+    <div class="loader-box">
+
+        <div class="spinner"></div>
+
+        <h2>🤖 AI is analyzing your resume...</h2>
+
+        <p>Please wait while Gemini generates your report.</p>
+
+    </div>
+
+</div>
+<script>
+
+function showLoader(){
+
+document.getElementById("loader").style.display="flex";
+
+}
+
+</script>
+</body>
+</html>

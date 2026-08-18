@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Interview Result</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f5f7fb;
+            padding:40px;
+        }
+
+        .container{
+
+            max-width:900px;
+            margin:auto;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:15px;
+
+            box-shadow:0 0 20px rgba(0,0,0,.1);
+
+        }
+
+        h1{
+
+            color:#4F46E5;
+
+            margin-bottom:25px;
+
+        }
+
+        .result{
+
+            line-height:1.8;
+
+        }
+
+        .buttons{
+
+            margin-top:30px;
+
+        }
+
+        a{
+
+            text-decoration:none;
+
+            padding:12px 25px;
+
+            background:#4F46E5;
+
+            color:white;
+
+            border-radius:8px;
+
+            margin-right:10px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎤 Interview Evaluation</h1>
+
+<div class="result">
+
+{{ result|safe }}
+
+</div>
+
+<div class="buttons">
+
+<a href="/mock_interview">
+Try Another Question
+</a>
+
+<a href="/">
+Home
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
